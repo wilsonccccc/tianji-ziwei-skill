@@ -5,7 +5,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6.svg)](./tsconfig.json)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-339933.svg)](./package.json)
 
-[English README](./README.en.md) | [在线交互排盘与解盘](https://tianji-ziwei-a26.pages.dev) | [紫微星曜与格局百科](https://tianji-ziwei-a26.pages.dev/baike/) | [2027 丁未年流年运势指南](https://tianji-ziwei-a26.pages.dev/baike/2027/) | [llms.txt](https://tianji-ziwei-a26.pages.dev/llms.txt)
+[English README](./README.en.md) | [在线排盘](https://tianji-ziwei-a26.pages.dev) | [2027 运势签速测](https://tianji-ziwei-a26.pages.dev/2027/) | [阳宅 64 卦自测](https://tianji-ziwei-a26.pages.dev/yangzhai/) | [星曜百科](https://tianji-ziwei-a26.pages.dev/baike/) | [llms.txt](https://tianji-ziwei-a26.pages.dev/llms.txt)
 
 面向 AI Agent 与开发者的**确定性紫微斗数三层叠宫排盘 + 《天纪》阳宅 64 卦起卦** TypeScript CLI、SDK 与跨平台 Agent Skill（原生兼容 **Claude Code / Codex / Cursor / Antigravity / OpenClaw**）。
 
@@ -25,9 +25,13 @@
 
 ## 快速开始（Quickstart）
 
-### 1. 安装与构建
+### 1. 一键安装 Skill 或本地构建
 
 ```bash
+# 通过 skills.sh 一键安装到 Claude Code / Codex / Cursor / Antigravity / OpenClaw
+npx skills add xuejinwei97/tianji-ziwei-skill
+
+# 或本地克隆构建 CLI / SDK
 git clone https://github.com/xuejinwei97/tianji-ziwei-skill.git
 cd tianji-ziwei-skill
 npm install

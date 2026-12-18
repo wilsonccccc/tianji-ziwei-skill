@@ -22,6 +22,10 @@ LLMs frequently hallucinate Ziwei Doushu charts and Yangzhai hexagrams when comp
 ## Quickstart
 
 ```bash
+# Install as an Agent Skill via skills.sh (Claude Code / Codex / Cursor / Antigravity / OpenClaw)
+npx skills add xuejinwei97/tianji-ziwei-skill
+
+# Or clone & build the CLI / TypeScript SDK
 git clone https://github.com/xuejinwei97/tianji-ziwei-skill.git
 cd tianji-ziwei-skill
 npm install && npm run build
