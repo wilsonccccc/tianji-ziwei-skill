@@ -1,13 +1,14 @@
 {
   "name": "tianji-ziwei-skill",
-  "version": "1.0.0",
-  "description": "Deterministic 3-layer Ziwei Doushu (紫微斗数) chart engine & Tianji Yangzhai (《天纪》阳宅) 64-hexagram lookup CLI & Agent Skill.",
+  "version": "1.1.0",
+  "description": "Deterministic 3-layer Ziwei Doushu (紫微斗数) chart engine & Tianji Yangzhai (《天纪》阳宅) 64-hexagram lookup CLI, Agent Skill & Zero-Dependency STDIO MCP Server.",
   "license": "MIT",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
-    "tianji-ziwei": "dist/cli.js"
+    "tianji-ziwei": "dist/cli.js",
+    "tianji-ziwei-mcp": "dist/mcp.js"
   },
   "files": [
     "dist",
@@ -33,7 +34,9 @@
     "chinese-astrology",
     "yijing",
     "yangzhai",
-    "typescript"
+    "typescript",
+    "mcp-server",
+    "model-context-protocol"
   ],
   "homepage": "https://tianji-ziwei-a26.pages.dev",
   "repository": {

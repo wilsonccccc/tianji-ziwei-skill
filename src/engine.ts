@@ -1,5 +1,6 @@
 import { astro } from 'iztro';
 import {
+  ENGINE_IDENTIFIER,
   ONLINE_APP_URL,
   ZIWEI_ASTRO_CONFIG,
   evaluateCalendarWarnings,
@@ -579,7 +580,7 @@ export function computeZiweiChart(input: ZiweiChartInput): ZiweiThreeLayerChart 
 
   return {
     meta: {
-      engine: 'tianji-ziwei-skill@1.0.0',
+      engine: ENGINE_IDENTIFIER,
       onlineUrl: ONLINE_APP_URL,
       calendarRules: {
         yearDivide: 'normal',

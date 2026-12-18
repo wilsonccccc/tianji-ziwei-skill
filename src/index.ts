@@ -1,5 +1,7 @@
 export {
   CHINA_DST_WINDOWS,
+  ENGINE_IDENTIFIER,
+  ENGINE_VERSION,
   ONLINE_APP_URL,
   QUANSHU_BRIGHTNESS,
   SHICHEN_TABLE,
@@ -42,3 +44,21 @@ export {
   type TrigramName,
   type YangzhaiLookupResult,
 } from './yangzhai.js';
+
+export {
+  MCP_PROTOCOL_VERSION,
+  MCP_SERVER_INFO,
+  MCP_TOOLS,
+  handleJsonRpcLine,
+  handleJsonRpcMessage,
+  startStdioMcpServer,
+  type JsonRpcErrorObject,
+  type JsonRpcErrorResponse,
+  type JsonRpcId,
+  type JsonRpcRequest,
+  type JsonRpcResponse,
+  type JsonRpcSuccessResponse,
+  type McpToolAnnotations,
+  type McpToolCallResult,
+  type McpToolDefinition,
+} from './mcp.js';

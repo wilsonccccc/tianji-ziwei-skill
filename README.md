@@ -7,7 +7,7 @@
 
 [English README](./README.en.md) | [在线排盘](https://tianji-ziwei-a26.pages.dev) | [2027 运势签速测](https://tianji-ziwei-a26.pages.dev/2027/) | [阳宅 64 卦自测](https://tianji-ziwei-a26.pages.dev/yangzhai/) | [星曜百科](https://tianji-ziwei-a26.pages.dev/baike/) | [llms.txt](https://tianji-ziwei-a26.pages.dev/llms.txt)
 
-面向 AI Agent 与开发者的**确定性紫微斗数三层叠宫排盘 + 《天纪》阳宅 64 卦起卦** TypeScript CLI、SDK 与跨平台 Agent Skill（原生兼容 **Claude Code / Codex / Cursor / Antigravity / OpenClaw**）。
+面向 AI Agent 与开发者的**确定性紫微斗数三层叠宫排盘 + 《天纪》阳宅 64 卦起卦** TypeScript CLI、SDK、**零依赖 STDIO MCP Server** 与跨平台 Agent Skill（原生兼容 **Claude Desktop / Claude Code / Cursor / Windsurf / Cline / Codex / Antigravity / OpenClaw**）。
 
 ---
 
@@ -70,7 +70,7 @@ node dist/cli.js yangzhai --role 二女 --direction 正南
 ```json
 {
   "meta": {
-    "engine": "tianji-ziwei-skill@1.0.0",
+    "engine": "tianji-ziwei-skill@1.1.0",
     "onlineUrl": "https://tianji-ziwei-a26.pages.dev",
     "method": "后天八卦名位起卦（角色为上卦/外卦，方位为下卦/内卦）"
   },
@@ -87,6 +87,41 @@ node dist/cli.js yangzhai --role 二女 --direction 正南
     "earthlyBranches": ["午"],
     "primaryBranch": "午",
     "branchPalaceLabel": "正南=午宫"
+  }
+}
+```
+
+---
+
+## MCP Server (Claude Desktop / Cursor / Windsurf / Cline)
+
+内置**零额外依赖 STDIO MCP Server**（JSON-RPC 2.0，协议版本 `2024-11-05`），直接暴露 2 个纯本地确定性只读工具：
+
+- `ziwei_chart`：计算无损三层叠宫 JSON（本命 × 大限 × 流年），内置正月初一换年、早晚子区分、1986–1991 中国夏令时预警、《全书》校订亮度、空宫借星与四化叠宫热点。
+- `yangzhai_hexagram`：计算《天纪》阳宅 8×8=64 卦（角色为上卦 × 方位为下卦）、归位状态与紫微地支宫位映射。
+
+### 方式一：免登录通过 GitHub `npx` 直接接入
+
+```json
+{
+  "mcpServers": {
+    "tianji-ziwei": {
+      "command": "npx",
+      "args": ["-y", "-p", "github:xuejinwei97/tianji-ziwei-skill", "tianji-ziwei-mcp"]
+    }
+  }
+}
+```
+
+### 方式二：本地构建后使用 `node dist/mcp.js`
+
+```json
+{
+  "mcpServers": {
+    "tianji-ziwei": {
+      "command": "node",
+      "args": ["/absolute/path/to/tianji-ziwei-skill/dist/mcp.js"]
+    }
   }
 }
 ```

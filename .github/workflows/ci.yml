@@ -35,7 +35,11 @@ jobs:
       - name: Run unit tests
         run: npm test
 
-      - name: Smoke-test CLI
+      - name: Smoke-test CLI & STDIO MCP Server
         run: |
           node dist/cli.js chart --date 1997-01-21 --hour 6 --gender female --year 2026,2027 --compact > /dev/null
           node dist/cli.js yangzhai --role 二女 --direction 正南 --compact > /dev/null
+          printf '%s\n%s\n' \
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
+            | node dist/mcp.js | grep -q '"tianji-ziwei-mcp"'

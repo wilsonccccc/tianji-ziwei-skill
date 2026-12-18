@@ -1,4 +1,4 @@
-import { ONLINE_APP_URL } from './calendar.js';
+import { ENGINE_IDENTIFIER, ONLINE_APP_URL } from './calendar.js';
 
 export type TrigramName = '乾' | '坤' | '震' | '巽' | '坎' | '离' | '艮' | '兑';
 
@@ -408,7 +408,7 @@ export function lookupYangzhaiHexagram(role: string, direction: string): Yangzha
 
   return {
     meta: {
-      engine: 'tianji-ziwei-skill@1.0.0',
+      engine: ENGINE_IDENTIFIER,
       onlineUrl: ONLINE_APP_URL,
       method: '后天八卦名位起卦（角色为上卦/外卦，方位为下卦/内卦）',
     },

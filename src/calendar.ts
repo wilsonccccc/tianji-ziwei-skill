@@ -4,6 +4,8 @@ type AstroWithOptionsParam = Parameters<typeof astro.withOptions>[0];
 export type ZiweiAstroConfig = NonNullable<AstroWithOptionsParam['config']>;
 export type ZiweiBrightnessTable = NonNullable<ZiweiAstroConfig['brightness']>;
 
+export const ENGINE_VERSION = '1.1.0';
+export const ENGINE_IDENTIFIER = `tianji-ziwei-skill@${ENGINE_VERSION}`;
 export const ONLINE_APP_URL = 'https://tianji-ziwei-a26.pages.dev';
 
 /**

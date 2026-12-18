@@ -6,7 +6,7 @@
 
 [中文文档](./README.md) | [Online Interactive App](https://tianji-ziwei-a26.pages.dev) | [Ziwei Encyclopedia](https://tianji-ziwei-a26.pages.dev/baike/) | [2027 Yearly Guide](https://tianji-ziwei-a26.pages.dev/baike/2027/) | [llms.txt](https://tianji-ziwei-a26.pages.dev/llms.txt)
 
-A deterministic, strict-TypeScript **3-Layer Ziwei Doushu (紫微斗数) chart engine** and **Tianji Yangzhai (《天纪》阳宅) 64-hexagram lookup** CLI, SDK, and cross-agent Skill (compatible with **Claude Code, Codex, Cursor, Antigravity, and OpenClaw**).
+A deterministic, strict-TypeScript **3-Layer Ziwei Doushu (紫微斗数) chart engine** and **Tianji Yangzhai (《天纪》阳宅) 64-hexagram lookup** CLI, SDK, **Zero-Dependency STDIO MCP Server**, and cross-agent Skill (compatible with **Claude Desktop, Claude Code, Cursor, Windsurf, Cline, Codex, Antigravity, and OpenClaw**).
 
 ## Why Use This Skill?
 
@@ -35,6 +35,39 @@ node dist/cli.js chart --date 1997-01-21 --hour 6 --gender female --year 2026,20
 
 # Yangzhai 64-hexagram lookup
 node dist/cli.js yangzhai --role 二女 --direction 正南
+```
+
+## MCP Server (Claude Desktop / Cursor / Windsurf / Cline)
+
+Includes a **zero-extra-dependency STDIO MCP Server** (JSON-RPC 2.0, protocol `2024-11-05`) exposing 2 local deterministic read-only tools:
+
+- `ziwei_chart`: Lossless 3-layer Ziwei Doushu overlay (`date`, `hour` or `clockHour`, `gender`, `years`, optional `calendar: "solar" | "lunar"`) with Lunar New Year rollover, Early/Late Zi separation, China 1986–1991 DST warnings, calibrated brightness, borrowed stars, and overlap hotspots.
+- `yangzhai_hexagram`: Deterministic 《天纪》 Yangzhai 64-hexagram lookup (`role`, `direction`) with proper-position status and Ziwei earthly-branch cross-reference.
+
+### Option A: Zero-Login via GitHub `npx`
+
+```json
+{
+  "mcpServers": {
+    "tianji-ziwei": {
+      "command": "npx",
+      "args": ["-y", "-p", "github:xuejinwei97/tianji-ziwei-skill", "tianji-ziwei-mcp"]
+    }
+  }
+}
+```
+
+### Option B: Local Build (`node dist/mcp.js`)
+
+```json
+{
+  "mcpServers": {
+    "tianji-ziwei": {
+      "command": "node",
+      "args": ["/absolute/path/to/tianji-ziwei-skill/dist/mcp.js"]
+    }
+  }
+}
 ```
 
 ## Agent Skill Integration
