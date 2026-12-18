@@ -1,0 +1,54 @@
+# tianji-ziwei-skill
+
+[![CI](https://github.com/xuejinwei97/tianji-ziwei-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/xuejinwei97/tianji-ziwei-skill/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6.svg)](./tsconfig.json)
+
+[中文文档](./README.md) | [Online Interactive App](https://tianji-ziwei-a26.pages.dev) | [Ziwei Encyclopedia](https://tianji-ziwei-a26.pages.dev/baike/) | [2027 Yearly Guide](https://tianji-ziwei-a26.pages.dev/baike/2027/) | [llms.txt](https://tianji-ziwei-a26.pages.dev/llms.txt)
+
+A deterministic, strict-TypeScript **3-Layer Ziwei Doushu (紫微斗数) chart engine** and **Tianji Yangzhai (《天纪》阳宅) 64-hexagram lookup** CLI, SDK, and cross-agent Skill (compatible with **Claude Code, Codex, Cursor, Antigravity, and OpenClaw**).
+
+## Why Use This Skill?
+
+LLMs frequently hallucinate Ziwei Doushu charts and Yangzhai hexagrams when computing mentally. `tianji-ziwei-skill` replaces guesswork with deterministic JSON:
+
+- **Orthodox Lunar New Year Boundary (`yearDivide: 'normal'`, `horoscopeDivide: 'normal'`)**: Switches years on Lunar Jan 1 (正月初一), not Lichun (立春).
+- **Calibrated 《紫微斗数全书》 Brightness Table**: Covers all 14 major stars plus 文昌, 文曲, 火星, 铃星, 擎羊, and 陀罗.
+- **Strict Early-Zi (`0`, 00:00–00:59) vs Late-Zi (`12`, 23:00–23:59)**: Cleanly separates same-day early-Zi and next-day late-Zi (`dayDivide: 'forward'`).
+- **China 1986–1991 Historical DST Detector**: Emits explicit `calendarWarnings` whenever a birth date falls inside Mainland China's historical DST windows.
+- **Lossless 3-Layer Overlay**: Outputs all 12 palaces across **Natal × Decadal × Yearly** layers for any target year(s) (e.g. `2026,2027`), including empty-palace borrowed stars (`borrowedStars`) and multi-layer sihua `overlapHotspots`.
+- **Deterministic 8×8 = 64 Yangzhai Hexagram Matrix**: Maps family role (upper trigram) × direction (lower trigram) to the exact King Wen hexagram, `isProperPosition`, and Ziwei earthly branch cross-reference (`正南=午宫`, etc.).
+
+## Quickstart
+
+```bash
+git clone https://github.com/xuejinwei97/tianji-ziwei-skill.git
+cd tianji-ziwei-skill
+npm install && npm run build
+
+# 3-layer Ziwei chart for 2026 & 2027
+node dist/cli.js chart --date 1997-01-21 --hour 6 --gender female --year 2026,2027
+
+# Yangzhai 64-hexagram lookup
+node dist/cli.js yangzhai --role 二女 --direction 正南
+```
+
+## Agent Skill Integration
+
+Install into your agent skills directory so Claude Code, Codex, Cursor, Antigravity, or OpenClaw automatically loads [`SKILL.md`](./SKILL.md):
+
+```bash
+git clone https://github.com/xuejinwei97/tianji-ziwei-skill.git ~/.agents/skills/tianji-ziwei
+cd ~/.agents/skills/tianji-ziwei && npm install && npm run build
+```
+
+## Live Web App & References
+
+- **Online Interactive Web App**: https://tianji-ziwei-a26.pages.dev
+- **Ziwei Star & Pattern Encyclopedia**: https://tianji-ziwei-a26.pages.dev/baike/
+- **2027 Ding-Wei (丁未) Yearly Guide**: https://tianji-ziwei-a26.pages.dev/baike/2027/
+- **Machine-Readable Reference (`llms.txt`)**: https://tianji-ziwei-a26.pages.dev/llms.txt
+
+## License
+
+[MIT](./LICENSE) © 2026 xuejinwei97

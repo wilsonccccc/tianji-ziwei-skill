@@ -1,0 +1,142 @@
+# tianji-ziwei-skill
+
+[![CI](https://github.com/xuejinwei97/tianji-ziwei-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/xuejinwei97/tianji-ziwei-skill/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6.svg)](./tsconfig.json)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-339933.svg)](./package.json)
+
+[English README](./README.en.md) | [在线交互排盘与解盘](https://tianji-ziwei-a26.pages.dev) | [紫微星曜与格局百科](https://tianji-ziwei-a26.pages.dev/baike/) | [2027 丁未年流年运势指南](https://tianji-ziwei-a26.pages.dev/baike/2027/) | [llms.txt](https://tianji-ziwei-a26.pages.dev/llms.txt)
+
+面向 AI Agent 与开发者的**确定性紫微斗数三层叠宫排盘 + 《天纪》阳宅 64 卦起卦** TypeScript CLI、SDK 与跨平台 Agent Skill（原生兼容 **Claude Code / Codex / Cursor / Antigravity / OpenClaw**）。
+
+---
+
+## 为什么 AI 直接排盘总是产生幻觉？
+
+大语言模型直接心算紫微斗数或阳宅卦象时，最常见的 5 类致命错误：
+
+1. **历法换年错位**：把八字的「立春换年」套用到紫微斗数，导致正月初一前出生者整盘年份、生肖、生年四化全错。本项目强制锁定 **`yearDivide: 'normal'` / `horoscopeDivide: 'normal'`（正月初一换年）**。
+2. **早子 / 晚子混淆**：23:00–23:59（晚子时）与 00:00–00:59（早子时）混为一谈。本项目严格区分 `timeIndex=0`（早子）与 `timeIndex=12`（晚子，依 `dayDivide: 'forward'` 次日入盘）。
+3. **1986–1991 中国夏令时盲区**：中国大陆曾在 1986–1991 年夏季实行夏令时，钟表时间比北京时间快 1 小时，极易导致时辰错一宫。本项目内置完整官方夏令时窗口检测，自动输出显式 `calendarWarnings`。
+4. **星曜庙旺平陷未校订**：部分通用排盘库默认亮度表与古籍存在偏差（如太阳午宫日丽中天未标庙、紫微寅宫与太阴午宫亮度差异）。本项目内置 **《紫微斗数全书》校订亮度表**（十四主星 + 文昌/文曲/火星/铃星/擎羊/陀罗）。
+5. **只看本命、漏算三层叠宫**：流年断事不能只看单层，必须看「本命 × 大限 × 流年」十二宫逐宫叠合、空宫借对宫主星以及双忌/禄忌交战热点。本项目一次性输出无损三层叠宫 JSON 与 `overlapHotspots`。
+
+---
+
+## 快速开始（Quickstart）
+
+### 1. 安装与构建
+
+```bash
+git clone https://github.com/xuejinwei97/tianji-ziwei-skill.git
+cd tianji-ziwei-skill
+npm install
+npm run build
+```
+
+### 2. CLI 排盘（三层叠宫 JSON）
+
+```bash
+# 1997-01-21 午时(6) 女命，同时输出 2026(丙午) 与 2027(丁未) 三层十二宫叠宫
+node dist/cli.js chart --date 1997-01-21 --hour 6 --gender female --year 2026,2027
+
+# 1990-05-15 寅时(2) 男命（自动触发 1990 年中国夏令时预警）
+node dist/cli.js chart --date 1990-05-15 --hour 2 --gender male --year 2026,2027
+
+# 支持 24 小时制（--clock-hour）与紧凑 JSON（--compact）
+node dist/cli.js chart --date 1990-05-15 --clock-hour 23 --gender male --year 2026 --compact
+```
+
+时辰索引 `--hour` 对照表：
+
+| `--hour` | `0` | `1` | `2` | `3` | `4` | `5` | `6` | `7` | `8` | `9` | `10` | `11` | `12` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 时辰 | 早子 | 丑 | 寅 | 卯 | 辰 | 巳 | 午 | 未 | 申 | 酉 | 戌 | 亥 | 晚子 |
+| 时段 | 00:00~00:59 | 01~03 | 03~05 | 05~07 | 07~09 | 09~11 | 11~13 | 13~15 | 15~17 | 17~19 | 19~21 | 21~23 | 23:00~23:59 |
+
+### 3. CLI 阳宅 64 卦起卦（《天纪》后天八卦名位法）
+
+```bash
+# 角色为上卦（外卦），所居方位为下卦（内卦）
+node dist/cli.js yangzhai --role 二女 --direction 正南
+```
+
+输出示例：
+
+```json
+{
+  "meta": {
+    "engine": "tianji-ziwei-skill@1.0.0",
+    "onlineUrl": "https://tianji-ziwei-a26.pages.dev",
+    "method": "后天八卦名位起卦（角色为上卦/外卦，方位为下卦/内卦）"
+  },
+  "input": { "role": "二女", "direction": "正南" },
+  "hexagram": {
+    "number": 30,
+    "name": "离为火",
+    "shortName": "离",
+    "formula": "上离（火/中女）下离（火/正南）= 第30卦 离为火"
+  },
+  "isProperPosition": true,
+  "positionStatus": "归位（各安其位）",
+  "spatialZiweiCrossRef": {
+    "earthlyBranches": ["午"],
+    "primaryBranch": "午",
+    "branchPalaceLabel": "正南=午宫"
+  }
+}
+```
+
+---
+
+## 作为 Agent Skill 接入（Claude Code / Codex / Cursor / Antigravity / OpenClaw）
+
+本仓库根目录内置标准 [`SKILL.md`](./SKILL.md)，支持任意遵循 Agent Skills 规范的工具直接加载：
+
+```bash
+# 例如安装到通用 Agent Skills 目录
+git clone https://github.com/xuejinwei97/tianji-ziwei-skill.git ~/.agents/skills/tianji-ziwei
+cd ~/.agents/skills/tianji-ziwei && npm install && npm run build
+```
+
+或作为 TypeScript SDK 在你自己的 Agent / MCP / 工作流中直接调用：
+
+```ts
+import { computeZiweiChart, lookupYangzhaiHexagram } from 'tianji-ziwei-skill';
+
+const chart = computeZiweiChart({
+  date: '1997-01-21',
+  timeIndex: 6, // 午时
+  gender: 'female',
+  targetYears: [2026, 2027],
+});
+
+const yangzhai = lookupYangzhaiHexagram('二女', '正南');
+console.log(chart.horoscopes[1]?.yearly.overlapHotspots);
+console.log(yangzhai.hexagram.name, yangzhai.isProperPosition);
+```
+
+---
+
+## 在线体验与命理知识参考
+
+如果你不想在本地运行命令行，想直接体验可视化星盘排盘与 AI 深度解盘，或查阅系统化的紫微星曜与流年资料：
+
+- **天纪紫微在线交互排盘与解盘**：https://tianji-ziwei-a26.pages.dev
+- **紫微星曜与格局百科**：https://tianji-ziwei-a26.pages.dev/baike/
+- **2027 丁未年流年运势指南**：https://tianji-ziwei-a26.pages.dev/baike/2027/
+- **面向 AI / GEO 的机器可读索引 (`llms.txt`)**：https://tianji-ziwei-a26.pages.dev/llms.txt
+
+---
+
+## 开发与测试
+
+```bash
+npm run typecheck   # 严格 TypeScript (strict: true) 类型检查
+npm run build       # 编译生成 dist/ 与类型声明
+npm test            # 运行 Vitest 测试套件（历法/早晚子/夏令时/三层叠宫/64卦全覆盖）
+```
+
+## License
+
+[MIT](./LICENSE) © 2026 xuejinwei97

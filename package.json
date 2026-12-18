@@ -1,0 +1,54 @@
+{
+  "name": "tianji-ziwei-skill",
+  "version": "1.0.0",
+  "description": "Deterministic 3-layer Ziwei Doushu (紫微斗数) chart engine & Tianji Yangzhai (《天纪》阳宅) 64-hexagram lookup CLI & Agent Skill.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "tianji-ziwei": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "SKILL.md",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev": "tsx src/cli.ts"
+  },
+  "keywords": [
+    "ziwei-doushu",
+    "iztro",
+    "ai-agent",
+    "agent-skill",
+    "claude-skill",
+    "codex",
+    "chinese-astrology",
+    "yijing",
+    "yangzhai",
+    "typescript"
+  ],
+  "homepage": "https://tianji-ziwei-a26.pages.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xuejinwei97/tianji-ziwei-skill.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "iztro": "^2.5.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
