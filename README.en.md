@@ -4,6 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6.svg)](./tsconfig.json)
 [![Listed in Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/badge.svg)](https://github.com/Sagargupta16/awesome-mcp-servers)
+[![Glama MCP Server](https://glama.ai/mcp/servers/xuejinwei97/tianji-ziwei-skill/badges/score.svg)](https://glama.ai/mcp/servers/xuejinwei97/tianji-ziwei-skill)
 
 [![Tianji Ziwei Daily Pillar](https://ai-al-www.u4232816.nyat.app:49906/api/badge/daily.svg?lang=en)](https://tianji-ziwei-a26.pages.dev/embed/)
 
@@ -37,6 +38,19 @@ Or via Claude Code CLI:
 ```bash
 claude mcp add --transport http tianji-ziwei https://tianji-ziwei-a26.pages.dev/mcp
 ```
+
+## Glama MCP Server
+
+`tianji-ziwei-skill` is listed on the [Glama MCP Server directory](https://glama.ai/mcp/servers/xuejinwei97/tianji-ziwei-skill) (and as a hosted [Glama MCP Connector](https://glama.ai/mcp/connectors/io.github.xuejinwei97/tianji-ziwei-skill)), so you can explore and try it before installing:
+
+<a href="https://glama.ai/mcp/servers/xuejinwei97/tianji-ziwei-skill">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/xuejinwei97/tianji-ziwei-skill/badge" alt="Tianji Ziwei MCP server" />
+</a>
+
+Visit the [Glama MCP Server listing](https://glama.ai/mcp/servers/xuejinwei97/tianji-ziwei-skill) to:
+
+- browse the server's tools and check its quality score
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
 
 ## Why Use This Skill?
 

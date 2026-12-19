@@ -5,6 +5,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6.svg)](./tsconfig.json)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-339933.svg)](./package.json)
 [![Listed in Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/badge.svg)](https://github.com/Sagargupta16/awesome-mcp-servers)
+[![Glama MCP Server](https://glama.ai/mcp/servers/xuejinwei97/tianji-ziwei-skill/badges/score.svg)](https://glama.ai/mcp/servers/xuejinwei97/tianji-ziwei-skill)
 
 [![Tianji Ziwei Daily Pillar](https://ai-al-www.u4232816.nyat.app:49906/api/badge/daily.svg)](https://tianji-ziwei-a26.pages.dev/embed/)
 
@@ -36,6 +37,21 @@
 ```
 
 > 兼容 Claude Code（`claude mcp add --transport http tianji-ziwei https://tianji-ziwei-a26.pages.dev/mcp`）、Cursor / Windsurf（`url` 字段直接填 `https://tianji-ziwei-a26.pages.dev/mcp`）、Cherry Studio 与 Open WebUI。
+
+---
+
+## Glama MCP Server
+
+本项目已收录于 [Glama MCP Server 目录](https://glama.ai/mcp/servers/xuejinwei97/tianji-ziwei-skill)（远程连接器：[Glama MCP Connector](https://glama.ai/mcp/connectors/io.github.xuejinwei97/tianji-ziwei-skill)），无需本地安装即可先试后用：
+
+<a href="https://glama.ai/mcp/servers/xuejinwei97/tianji-ziwei-skill">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/xuejinwei97/tianji-ziwei-skill/badge" alt="Tianji Ziwei MCP server" />
+</a>
+
+访问 [Glama MCP Server 详情页](https://glama.ai/mcp/servers/xuejinwei97/tianji-ziwei-skill)，你可以：
+
+- 在线浏览本服务暴露的全部工具定义与输入参数，并查看实时质量评分（Quality Score）；
+- 通过 [MCP Inspector](https://glama.ai/mcp/inspector) 在浏览器中直接在线调试和体验本 MCP 服务。
 
 ---
 
