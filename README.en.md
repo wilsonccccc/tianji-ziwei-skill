@@ -9,7 +9,34 @@
 
 [中文文档](./README.md) | [English Web App](https://tianji-ziwei-a26.pages.dev/en/) | [繁體中文](https://tianji-ziwei-a26.pages.dev/zh-tw/) | [Daily SVG Badge](https://tianji-ziwei-a26.pages.dev/embed/) | [Ziwei Encyclopedia](https://tianji-ziwei-a26.pages.dev/baike/) | [llms.txt](https://tianji-ziwei-a26.pages.dev/llms.txt)
 
-A deterministic, strict-TypeScript **3-Layer Ziwei Doushu (紫微斗数) chart engine** and **Tianji Yangzhai (《天纪》阳宅) 64-hexagram lookup** CLI, SDK, **Zero-Dependency STDIO MCP Server**, **Native DeepSeek Harness (DSH / Cordis) Plugin**, and cross-agent Skill (compatible with **DeepSeek Harness, Claude Desktop, Claude Code, Cursor, Windsurf, Cline, Codex, Antigravity, and OpenClaw**).
+A deterministic, strict-TypeScript **3-Layer Ziwei Doushu (紫微斗数) chart engine** and **Tianji Yangzhai (《天纪》阳宅) 64-hexagram lookup** CLI, SDK, **Zero-Install Remote Streamable HTTP MCP Server (Port 443)**, **Zero-Dependency STDIO MCP Server**, **Native DeepSeek Harness (DSH / Cordis) Plugin**, and cross-agent Skill (compatible with **Claude, Cursor, Windsurf, Cherry Studio, Open WebUI, DeepSeek Harness, Cline, Codex, Antigravity, and OpenClaw**).
+
+## Zero-Install Remote MCP (Streamable HTTP, Port 443)
+
+Connect immediately with zero local installation, no API key, and no authentication required. Hosted over HTTPS port 443 using the MCP Streamable HTTP transport (zero-LLM deterministic computation exposing `analyze_ziwei_chart`, `analyze_yangzhai_hexagram`, and `get_2027_annual_focus`):
+
+- **Remote MCP Endpoint**: `https://tianji-ziwei-a26.pages.dev/mcp`
+- **Transport**: Streamable HTTP (`POST`, HTTPS Port 443, Public / No Auth)
+- **Official MCP Registry**: `io.github.xuejinwei97/tianji-ziwei-skill`
+
+### Claude / Cursor / Windsurf / Cherry Studio / Open WebUI
+
+```json
+{
+  "mcpServers": {
+    "tianji-ziwei": {
+      "type": "streamable-http",
+      "url": "https://tianji-ziwei-a26.pages.dev/mcp"
+    }
+  }
+}
+```
+
+Or via Claude Code CLI:
+
+```bash
+claude mcp add --transport http tianji-ziwei https://tianji-ziwei-a26.pages.dev/mcp
+```
 
 ## Why Use This Skill?
 

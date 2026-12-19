@@ -10,7 +10,32 @@
 
 [English README](./README.en.md) | [在线排盘](https://tianji-ziwei-a26.pages.dev) | [繁體中文](https://tianji-ziwei-a26.pages.dev/zh-tw/) | [English](https://tianji-ziwei-a26.pages.dev/en/) | [动态 SVG 徽章](https://tianji-ziwei-a26.pages.dev/embed/) | [星曜百科](https://tianji-ziwei-a26.pages.dev/baike/) | [llms.txt](https://tianji-ziwei-a26.pages.dev/llms.txt)
 
-面向 AI Agent 与开发者的**确定性紫微斗数三层叠宫排盘 + 《天纪》阳宅 64 卦起卦** TypeScript CLI、SDK、**零依赖 STDIO MCP Server**、**原生 DeepSeek Harness（DSH / Cordis）插件**与跨平台 Agent Skill（原生兼容 **DeepSeek Harness / Claude Desktop / Claude Code / Cursor / Windsurf / Cline / Codex / Antigravity / OpenClaw**）。
+面向 AI Agent 与开发者的**确定性紫微斗数三层叠宫排盘 + 《天纪》阳宅 64 卦起卦** TypeScript CLI、SDK、**443 端口零安装远程 Streamable HTTP MCP Server**、**零依赖 STDIO MCP Server**、**原生 DeepSeek Harness（DSH / Cordis）插件**与跨平台 Agent Skill（原生兼容 **Claude / Cursor / Windsurf / Cherry Studio / Open WebUI / DeepSeek Harness / Cline / Codex / Antigravity / OpenClaw**）。
+
+---
+
+## Zero-Install Remote MCP (Streamable HTTP, Port 443)
+
+无需安装 Node.js、无需克隆仓库、免 API Key、免登录，直接填入公共 HTTPS Streamable HTTP 端点即可接入（零 LLM 纯确定性计算，暴露 `analyze_ziwei_chart`、`analyze_yangzhai_hexagram`、`get_2027_annual_focus` 三个只读工具）：
+
+- **Remote MCP Endpoint**: `https://tianji-ziwei-a26.pages.dev/mcp`
+- **Transport**: Streamable HTTP (`POST`, HTTPS Port 443, No Auth Required)
+- **Official MCP Registry**: `io.github.xuejinwei97/tianji-ziwei-skill`
+
+### Claude / Cursor / Windsurf / Cherry Studio / Open WebUI 配置示例
+
+```json
+{
+  "mcpServers": {
+    "tianji-ziwei": {
+      "type": "streamable-http",
+      "url": "https://tianji-ziwei-a26.pages.dev/mcp"
+    }
+  }
+}
+```
+
+> 兼容 Claude Code（`claude mcp add --transport http tianji-ziwei https://tianji-ziwei-a26.pages.dev/mcp`）、Cursor / Windsurf（`url` 字段直接填 `https://tianji-ziwei-a26.pages.dev/mcp`）、Cherry Studio 与 Open WebUI。
 
 ---
 
@@ -73,7 +98,7 @@ node dist/cli.js yangzhai --role 二女 --direction 正南
 ```json
 {
   "meta": {
-    "engine": "tianji-ziwei-skill@1.2.0",
+    "engine": "tianji-ziwei-skill@1.3.0",
     "onlineUrl": "https://tianji-ziwei-a26.pages.dev",
     "method": "后天八卦名位起卦（角色为上卦/外卦，方位为下卦/内卦）"
   },

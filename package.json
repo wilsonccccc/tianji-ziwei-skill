@@ -1,6 +1,6 @@
 {
   "name": "tianji-ziwei-skill",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Deterministic 3-layer Ziwei Doushu (紫微斗数) chart engine & Tianji Yangzhai (《天纪》阳宅) 64-hexagram lookup CLI, SDK, Agent Skill, Zero-Dependency STDIO MCP Server & Native DeepSeek Harness (DSH / Cordis) Plugin.",
   "author": "xuejinwei97 <jinwei.xue1112@gmail.com>",
   "license": "MIT",
