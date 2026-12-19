@@ -4,8 +4,11 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6.svg)](./tsconfig.json)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-339933.svg)](./package.json)
+[![Listed in Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/badge.svg)](https://github.com/Sagargupta16/awesome-mcp-servers)
 
-[English README](./README.en.md) | [在线排盘](https://tianji-ziwei-a26.pages.dev) | [2027 运势签速测](https://tianji-ziwei-a26.pages.dev/2027/) | [阳宅 64 卦自测](https://tianji-ziwei-a26.pages.dev/yangzhai/) | [双人合盘速测](https://tianji-ziwei-a26.pages.dev/hepan/) | [星曜百科](https://tianji-ziwei-a26.pages.dev/baike/) | [llms.txt](https://tianji-ziwei-a26.pages.dev/llms.txt)
+[![Tianji Ziwei Daily Pillar](https://ai-al-www.u4232816.nyat.app:49906/api/badge/daily.svg)](https://tianji-ziwei-a26.pages.dev/embed/)
+
+[English README](./README.en.md) | [在线排盘](https://tianji-ziwei-a26.pages.dev) | [繁體中文](https://tianji-ziwei-a26.pages.dev/zh-tw/) | [English](https://tianji-ziwei-a26.pages.dev/en/) | [动态 SVG 徽章](https://tianji-ziwei-a26.pages.dev/embed/) | [星曜百科](https://tianji-ziwei-a26.pages.dev/baike/) | [llms.txt](https://tianji-ziwei-a26.pages.dev/llms.txt)
 
 面向 AI Agent 与开发者的**确定性紫微斗数三层叠宫排盘 + 《天纪》阳宅 64 卦起卦** TypeScript CLI、SDK、**零依赖 STDIO MCP Server**、**原生 DeepSeek Harness（DSH / Cordis）插件**与跨平台 Agent Skill（原生兼容 **DeepSeek Harness / Claude Desktop / Claude Code / Cursor / Windsurf / Cline / Codex / Antigravity / OpenClaw**）。
 
@@ -175,16 +178,42 @@ console.log(yangzhai.hexagram.name, yangzhai.isProperPosition);
 
 ---
 
-## 在线体验与命理知识参考
+## Embed Dynamic Daily Pillar Badge in Your GitHub Profile README
 
-如果你不想在本地运行命令行，想直接体验可视化星盘排盘与 AI 深度解盘，或查阅系统化的紫微星曜与流年资料：
+实时展示当日干支、节气与当令五行的确定性动态 SVG 挂件——零 API Key、免费免注册、自动按日更新，支持 `lang`（`zh-cn` / `zh-tw` / `en`）与 `theme`（`dark` / `light`）参数。交互式预览与定制生成器：[tianji-ziwei-a26.pages.dev/embed/](https://tianji-ziwei-a26.pages.dev/embed/)。
 
-- **天纪紫微在线交互排盘与解盘**：https://tianji-ziwei-a26.pages.dev
-- **2027 丁未年紫微运势签速测**：https://tianji-ziwei-a26.pages.dev/2027/
-- **《天纪》阳宅 64 卦方位自测**：https://tianji-ziwei-a26.pages.dev/yangzhai/
-- **2027 紫微双人合盘速测**：https://tianji-ziwei-a26.pages.dev/hepan/
-- **紫微星曜与格局百科**：https://tianji-ziwei-a26.pages.dev/baike/
-- **面向 AI / GEO 的机器可读索引 (`llms.txt`)**：https://tianji-ziwei-a26.pages.dev/llms.txt
+一键复制 Markdown 到你的 GitHub Profile README、博客或 Notion：
+
+```markdown
+<!-- Default (Simplified Chinese, Dark theme) -->
+[![Tianji Ziwei Daily Pillar](https://ai-al-www.u4232816.nyat.app:49906/api/badge/daily.svg)](https://tianji-ziwei-a26.pages.dev/embed/)
+
+<!-- English / Light theme example -->
+[![Tianji Ziwei Daily Pillar](https://ai-al-www.u4232816.nyat.app:49906/api/badge/daily.svg?lang=en&theme=light)](https://tianji-ziwei-a26.pages.dev/embed/)
+```
+
+---
+
+## 在线免费工具与多语言入口
+
+如果你不想在本地运行命令行，可直接打开以下免费在线工具与知识库：
+
+| 语言 / 类别 | 免费工具入口 | 链接 |
+| --- | --- | --- |
+| **简体中文** | 在线紫微排盘与深度解盘 | https://tianji-ziwei-a26.pages.dev |
+| **简体中文** | 2027 丁未年紫微运势签速测 | https://tianji-ziwei-a26.pages.dev/2027/ |
+| **简体中文** | 《天纪》阳宅 64 卦方位自测 | https://tianji-ziwei-a26.pages.dev/yangzhai/ |
+| **简体中文** | 2027 紫微双人合盘速测 | https://tianji-ziwei-a26.pages.dev/hepan/ |
+| **简体中文** | 紫微星曜与格局百科 | https://tianji-ziwei-a26.pages.dev/baike/ |
+| **繁體中文 (Traditional Chinese)** | 天紀紫微線上免費排盤 | https://tianji-ziwei-a26.pages.dev/zh-tw/ |
+| **繁體中文 (Traditional Chinese)** | 2027 丁未年流年運勢速測 | https://tianji-ziwei-a26.pages.dev/zh-tw/2027/ |
+| **繁體中文 (Traditional Chinese)** | 《天紀》陽宅 64 卦方位自測 | https://tianji-ziwei-a26.pages.dev/zh-tw/yangzhai/ |
+| **繁體中文 (Traditional Chinese)** | 2027 紫微雙人合盤速測 | https://tianji-ziwei-a26.pages.dev/zh-tw/hepan/ |
+| **English** | Zi Wei Dou Shu Interactive Chart & AI Reading | https://tianji-ziwei-a26.pages.dev/en/ |
+| **English** | 2027 Fire-Sheep (Ding-Wei) Yearly Forecast | https://tianji-ziwei-a26.pages.dev/en/2027/ |
+| **English** | Feng Shui / Yangzhai 64-Hexagram Lookup | https://tianji-ziwei-a26.pages.dev/en/fengshui/ |
+| **Developer & GEO** | Dynamic Daily Pillar SVG Badge Generator | https://tianji-ziwei-a26.pages.dev/embed/ |
+| **Developer & GEO** | Machine-Readable Reference (`llms.txt`) | https://tianji-ziwei-a26.pages.dev/llms.txt |
 
 ---
 

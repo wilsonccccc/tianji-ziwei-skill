@@ -3,8 +3,11 @@
 [![CI](https://github.com/xuejinwei97/tianji-ziwei-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/xuejinwei97/tianji-ziwei-skill/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6.svg)](./tsconfig.json)
+[![Listed in Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/badge.svg)](https://github.com/Sagargupta16/awesome-mcp-servers)
 
-[中文文档](./README.md) | [Online Interactive App](https://tianji-ziwei-a26.pages.dev) | [2027 Yearly Reading](https://tianji-ziwei-a26.pages.dev/2027/) | [Yangzhai 64 Hexagrams](https://tianji-ziwei-a26.pages.dev/yangzhai/) | [Compatibility Chart](https://tianji-ziwei-a26.pages.dev/hepan/) | [Ziwei Encyclopedia](https://tianji-ziwei-a26.pages.dev/baike/) | [llms.txt](https://tianji-ziwei-a26.pages.dev/llms.txt)
+[![Tianji Ziwei Daily Pillar](https://ai-al-www.u4232816.nyat.app:49906/api/badge/daily.svg?lang=en)](https://tianji-ziwei-a26.pages.dev/embed/)
+
+[中文文档](./README.md) | [English Web App](https://tianji-ziwei-a26.pages.dev/en/) | [繁體中文](https://tianji-ziwei-a26.pages.dev/zh-tw/) | [Daily SVG Badge](https://tianji-ziwei-a26.pages.dev/embed/) | [Ziwei Encyclopedia](https://tianji-ziwei-a26.pages.dev/baike/) | [llms.txt](https://tianji-ziwei-a26.pages.dev/llms.txt)
 
 A deterministic, strict-TypeScript **3-Layer Ziwei Doushu (紫微斗数) chart engine** and **Tianji Yangzhai (《天纪》阳宅) 64-hexagram lookup** CLI, SDK, **Zero-Dependency STDIO MCP Server**, **Native DeepSeek Harness (DSH / Cordis) Plugin**, and cross-agent Skill (compatible with **DeepSeek Harness, Claude Desktop, Claude Code, Cursor, Windsurf, Cline, Codex, Antigravity, and OpenClaw**).
 
@@ -95,14 +98,36 @@ git clone https://github.com/xuejinwei97/tianji-ziwei-skill.git ~/.agents/skills
 cd ~/.agents/skills/tianji-ziwei && npm install && npm run build
 ```
 
-## Live Web App & References
+## Embed Dynamic Daily Pillar Badge in Your GitHub Profile README
 
-- **Online Interactive Web App**: https://tianji-ziwei-a26.pages.dev
-- **2027 Ding-Wei (丁未) Yearly Reading**: https://tianji-ziwei-a26.pages.dev/2027/
-- **Tianji Yangzhai 64-Hexagram Lookup**: https://tianji-ziwei-a26.pages.dev/yangzhai/
-- **2027 Dual-Chart Compatibility**: https://tianji-ziwei-a26.pages.dev/hepan/
-- **Ziwei Star & Pattern Encyclopedia**: https://tianji-ziwei-a26.pages.dev/baike/
-- **Machine-Readable Reference (`llms.txt`)**: https://tianji-ziwei-a26.pages.dev/llms.txt
+Display the live daily Chinese Heavenly Stem & Earthly Branch pillar, solar term, and dominant Five Element as a deterministic SVG widget—no API key required, updated daily, with `?lang=zh-cn|zh-tw|en` and `?theme=dark|light`. Interactive configurator: [tianji-ziwei-a26.pages.dev/embed/](https://tianji-ziwei-a26.pages.dev/embed/).
+
+```markdown
+<!-- English, Dark theme -->
+[![Tianji Ziwei Daily Pillar](https://ai-al-www.u4232816.nyat.app:49906/api/badge/daily.svg?lang=en)](https://tianji-ziwei-a26.pages.dev/embed/)
+
+<!-- Default (Simplified Chinese, Dark theme) -->
+[![Tianji Ziwei Daily Pillar](https://ai-al-www.u4232816.nyat.app:49906/api/badge/daily.svg)](https://tianji-ziwei-a26.pages.dev/embed/)
+```
+
+## Live Web Tools & Multilingual Portals
+
+| Language / Category | Tool | URL |
+| --- | --- | --- |
+| **English** | Zi Wei Dou Shu Interactive Chart & Reading | https://tianji-ziwei-a26.pages.dev/en/ |
+| **English** | 2027 Ding-Wei Yearly Forecast | https://tianji-ziwei-a26.pages.dev/en/2027/ |
+| **English** | Feng Shui / Yangzhai 64-Hexagram Lookup | https://tianji-ziwei-a26.pages.dev/en/fengshui/ |
+| **Traditional Chinese (繁體中文)** | 線上免費紫微排盤 | https://tianji-ziwei-a26.pages.dev/zh-tw/ |
+| **Traditional Chinese (繁體中文)** | 2027 丁未年流年運勢速測 | https://tianji-ziwei-a26.pages.dev/zh-tw/2027/ |
+| **Traditional Chinese (繁體中文)** | 《天紀》陽宅 64 卦方位自測 | https://tianji-ziwei-a26.pages.dev/zh-tw/yangzhai/ |
+| **Traditional Chinese (繁體中文)** | 2027 紫微雙人合盤速測 | https://tianji-ziwei-a26.pages.dev/zh-tw/hepan/ |
+| **Simplified Chinese (简体中文)** | 在线交互排盘与解盘 | https://tianji-ziwei-a26.pages.dev |
+| **Simplified Chinese (简体中文)** | 2027 丁未年紫微运势签速测 | https://tianji-ziwei-a26.pages.dev/2027/ |
+| **Simplified Chinese (简体中文)** | 《天纪》阳宅 64 卦方位自测 | https://tianji-ziwei-a26.pages.dev/yangzhai/ |
+| **Simplified Chinese (简体中文)** | 2027 紫微双人合盘速测 | https://tianji-ziwei-a26.pages.dev/hepan/ |
+| **Simplified Chinese (简体中文)** | 紫微星曜与格局百科 | https://tianji-ziwei-a26.pages.dev/baike/ |
+| **Developer & GEO** | Dynamic Daily Pillar SVG Badge Generator | https://tianji-ziwei-a26.pages.dev/embed/ |
+| **Developer & GEO** | Machine-Readable Reference (`llms.txt`) | https://tianji-ziwei-a26.pages.dev/llms.txt |
 
 ## Contact
 
