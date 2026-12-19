@@ -1,0 +1,8 @@
+# DeepSeek Harness (DSH) bundle layer for tianji-ziwei-skill
+# Install: dsh plugin --profile web add "github:xuejinwei97/tianji-ziwei-skill"
+- insert:
+    - id: tianji-ziwei
+      name: tianji-ziwei-skill
+      config:
+        compactOutput: true
+        registerSkill: true

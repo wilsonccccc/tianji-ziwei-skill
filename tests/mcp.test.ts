@@ -56,7 +56,7 @@ describe('Zero-Dependency STDIO MCP Server (JSON-RPC 2.0)', () => {
       serverInfo: MCP_SERVER_INFO,
     });
     expect(MCP_PROTOCOL_VERSION).toBe('2024-11-05');
-    expect(MCP_SERVER_INFO).toEqual({ name: 'tianji-ziwei-mcp', version: '1.1.0' });
+    expect(MCP_SERVER_INFO).toEqual({ name: 'tianji-ziwei-mcp', version: '1.2.0' });
 
     // Notification without id produces no response
     const notifRes = handleJsonRpcMessage({
@@ -128,7 +128,7 @@ describe('Zero-Dependency STDIO MCP Server (JSON-RPC 2.0)', () => {
     expect(toolResult.content).toHaveLength(1);
     const chart = JSON.parse(toolResult.content[0]?.text ?? '{}') as ZiweiThreeLayerChart;
 
-    expect(chart.meta.engine).toBe('tianji-ziwei-skill@1.1.0');
+    expect(chart.meta.engine).toBe('tianji-ziwei-skill@1.2.0');
     expect(chart.meta.calendarRules.yearDivide).toBe('normal');
     expect(chart.meta.calendarWarnings.some((w) => w.code === 'CHINA_DST_1986_1991')).toBe(true);
     expect(chart.natal.chineseDate.startsWith('庚午')).toBe(true);

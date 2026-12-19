@@ -4,9 +4,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6.svg)](./tsconfig.json)
 
-[中文文档](./README.md) | [Online Interactive App](https://tianji-ziwei-a26.pages.dev) | [Ziwei Encyclopedia](https://tianji-ziwei-a26.pages.dev/baike/) | [2027 Yearly Guide](https://tianji-ziwei-a26.pages.dev/baike/2027/) | [llms.txt](https://tianji-ziwei-a26.pages.dev/llms.txt)
+[中文文档](./README.md) | [Online Interactive App](https://tianji-ziwei-a26.pages.dev) | [2027 Yearly Reading](https://tianji-ziwei-a26.pages.dev/2027/) | [Yangzhai 64 Hexagrams](https://tianji-ziwei-a26.pages.dev/yangzhai/) | [Compatibility Chart](https://tianji-ziwei-a26.pages.dev/hepan/) | [Ziwei Encyclopedia](https://tianji-ziwei-a26.pages.dev/baike/) | [llms.txt](https://tianji-ziwei-a26.pages.dev/llms.txt)
 
-A deterministic, strict-TypeScript **3-Layer Ziwei Doushu (紫微斗数) chart engine** and **Tianji Yangzhai (《天纪》阳宅) 64-hexagram lookup** CLI, SDK, **Zero-Dependency STDIO MCP Server**, and cross-agent Skill (compatible with **Claude Desktop, Claude Code, Cursor, Windsurf, Cline, Codex, Antigravity, and OpenClaw**).
+A deterministic, strict-TypeScript **3-Layer Ziwei Doushu (紫微斗数) chart engine** and **Tianji Yangzhai (《天纪》阳宅) 64-hexagram lookup** CLI, SDK, **Zero-Dependency STDIO MCP Server**, **Native DeepSeek Harness (DSH / Cordis) Plugin**, and cross-agent Skill (compatible with **DeepSeek Harness, Claude Desktop, Claude Code, Cursor, Windsurf, Cline, Codex, Antigravity, and OpenClaw**).
 
 ## Why Use This Skill?
 
@@ -70,6 +70,22 @@ Includes a **zero-extra-dependency STDIO MCP Server** (JSON-RPC 2.0, protocol `2
 }
 ```
 
+## DeepSeek Harness (DSH / Cordis) Native Plugin
+
+Declares `dsh.bundle.patch` ([`cordis.patch.yml`](./cordis.patch.yml)) and ships a zero-extra-runtime-dependency Cordis plugin adapter (`src/dsh-plugin.ts`, exported at `tianji-ziwei-skill/dsh-plugin`) that registers `ziwei_chart`, `yangzhai_hexagram`, and the bundled `SKILL.md` directly into DSH:
+
+```bash
+dsh plugin --profile web add "github:xuejinwei97/tianji-ziwei-skill"
+```
+
+Restart `dsh --profile web` after installation, or mount it programmatically in any Cordis host:
+
+```ts
+import { apply } from 'tianji-ziwei-skill/dsh-plugin';
+
+apply(ctx, { compactOutput: true, registerSkill: true });
+```
+
 ## Agent Skill Integration
 
 Install into your agent skills directory so Claude Code, Codex, Cursor, Antigravity, or OpenClaw automatically loads [`SKILL.md`](./SKILL.md):
@@ -82,9 +98,16 @@ cd ~/.agents/skills/tianji-ziwei && npm install && npm run build
 ## Live Web App & References
 
 - **Online Interactive Web App**: https://tianji-ziwei-a26.pages.dev
+- **2027 Ding-Wei (丁未) Yearly Reading**: https://tianji-ziwei-a26.pages.dev/2027/
+- **Tianji Yangzhai 64-Hexagram Lookup**: https://tianji-ziwei-a26.pages.dev/yangzhai/
+- **2027 Dual-Chart Compatibility**: https://tianji-ziwei-a26.pages.dev/hepan/
 - **Ziwei Star & Pattern Encyclopedia**: https://tianji-ziwei-a26.pages.dev/baike/
-- **2027 Ding-Wei (丁未) Yearly Guide**: https://tianji-ziwei-a26.pages.dev/baike/2027/
 - **Machine-Readable Reference (`llms.txt`)**: https://tianji-ziwei-a26.pages.dev/llms.txt
+
+## Contact
+
+- **Official Email**: [jinwei.xue1112@gmail.com](mailto:jinwei.xue1112@gmail.com)
+- **GitHub Issues**: https://github.com/xuejinwei97/tianji-ziwei-skill/issues
 
 ## License
 

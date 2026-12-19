@@ -5,9 +5,9 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6.svg)](./tsconfig.json)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-339933.svg)](./package.json)
 
-[English README](./README.en.md) | [在线排盘](https://tianji-ziwei-a26.pages.dev) | [2027 运势签速测](https://tianji-ziwei-a26.pages.dev/2027/) | [阳宅 64 卦自测](https://tianji-ziwei-a26.pages.dev/yangzhai/) | [星曜百科](https://tianji-ziwei-a26.pages.dev/baike/) | [llms.txt](https://tianji-ziwei-a26.pages.dev/llms.txt)
+[English README](./README.en.md) | [在线排盘](https://tianji-ziwei-a26.pages.dev) | [2027 运势签速测](https://tianji-ziwei-a26.pages.dev/2027/) | [阳宅 64 卦自测](https://tianji-ziwei-a26.pages.dev/yangzhai/) | [双人合盘速测](https://tianji-ziwei-a26.pages.dev/hepan/) | [星曜百科](https://tianji-ziwei-a26.pages.dev/baike/) | [llms.txt](https://tianji-ziwei-a26.pages.dev/llms.txt)
 
-面向 AI Agent 与开发者的**确定性紫微斗数三层叠宫排盘 + 《天纪》阳宅 64 卦起卦** TypeScript CLI、SDK、**零依赖 STDIO MCP Server** 与跨平台 Agent Skill（原生兼容 **Claude Desktop / Claude Code / Cursor / Windsurf / Cline / Codex / Antigravity / OpenClaw**）。
+面向 AI Agent 与开发者的**确定性紫微斗数三层叠宫排盘 + 《天纪》阳宅 64 卦起卦** TypeScript CLI、SDK、**零依赖 STDIO MCP Server**、**原生 DeepSeek Harness（DSH / Cordis）插件**与跨平台 Agent Skill（原生兼容 **DeepSeek Harness / Claude Desktop / Claude Code / Cursor / Windsurf / Cline / Codex / Antigravity / OpenClaw**）。
 
 ---
 
@@ -70,7 +70,7 @@ node dist/cli.js yangzhai --role 二女 --direction 正南
 ```json
 {
   "meta": {
-    "engine": "tianji-ziwei-skill@1.1.0",
+    "engine": "tianji-ziwei-skill@1.2.0",
     "onlineUrl": "https://tianji-ziwei-a26.pages.dev",
     "method": "后天八卦名位起卦（角色为上卦/外卦，方位为下卦/内卦）"
   },
@@ -128,6 +128,24 @@ node dist/cli.js yangzhai --role 二女 --direction 正南
 
 ---
 
+## DeepSeek Harness（DSH / Cordis）原生插件
+
+本包声明了标准 `dsh.bundle.patch`（[`cordis.patch.yml`](./cordis.patch.yml)）并内置零额外运行时依赖的 Cordis 插件适配器（`src/dsh-plugin.ts`，导出路径 `tianji-ziwei-skill/dsh-plugin`），安装后可直接向 DSH 注入 `ziwei_chart` 与 `yangzhai_hexagram` 原生工具以及 `SKILL.md`：
+
+```bash
+dsh plugin --profile web add "github:xuejinwei97/tianji-ziwei-skill"
+```
+
+重启 `dsh --profile web` 即可生效；也可在自定义 Cordis 宿主中以编程方式挂载：
+
+```ts
+import { apply } from 'tianji-ziwei-skill/dsh-plugin';
+
+apply(ctx, { compactOutput: true, registerSkill: true });
+```
+
+---
+
 ## 作为 Agent Skill 接入（Claude Code / Codex / Cursor / Antigravity / OpenClaw）
 
 本仓库根目录内置标准 [`SKILL.md`](./SKILL.md)，支持任意遵循 Agent Skills 规范的工具直接加载：
@@ -162,9 +180,18 @@ console.log(yangzhai.hexagram.name, yangzhai.isProperPosition);
 如果你不想在本地运行命令行，想直接体验可视化星盘排盘与 AI 深度解盘，或查阅系统化的紫微星曜与流年资料：
 
 - **天纪紫微在线交互排盘与解盘**：https://tianji-ziwei-a26.pages.dev
+- **2027 丁未年紫微运势签速测**：https://tianji-ziwei-a26.pages.dev/2027/
+- **《天纪》阳宅 64 卦方位自测**：https://tianji-ziwei-a26.pages.dev/yangzhai/
+- **2027 紫微双人合盘速测**：https://tianji-ziwei-a26.pages.dev/hepan/
 - **紫微星曜与格局百科**：https://tianji-ziwei-a26.pages.dev/baike/
-- **2027 丁未年流年运势指南**：https://tianji-ziwei-a26.pages.dev/baike/2027/
 - **面向 AI / GEO 的机器可读索引 (`llms.txt`)**：https://tianji-ziwei-a26.pages.dev/llms.txt
+
+---
+
+## 联系与反馈（Contact）
+
+- **官方联系邮箱**：[jinwei.xue1112@gmail.com](mailto:jinwei.xue1112@gmail.com)
+- **GitHub Issues**：https://github.com/xuejinwei97/tianji-ziwei-skill/issues
 
 ---
 

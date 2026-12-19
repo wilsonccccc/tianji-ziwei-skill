@@ -62,3 +62,26 @@ export {
   type McpToolCallResult,
   type McpToolDefinition,
 } from './mcp.js';
+
+export {
+  DSH_PLUGIN_NAME,
+  DSH_SKILL_NAME,
+  apply,
+  createDshTools,
+  dshPlugin,
+  inject,
+  name,
+  parseSkillMarkdown,
+  type DshContext,
+  type DshDisposer,
+  type DshPluginConfig,
+  type DshPluginHandle,
+  type DshSkillRegistration,
+  type DshSkillsService,
+  type DshToolDefinition,
+  type DshToolErrorResult,
+  type DshToolExecutionContext,
+  type DshToolOutput,
+  type DshToolTextPart,
+  type DshToolsService,
+} from './dsh-plugin.js';
